@@ -1,0 +1,7 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import {projects,services} from '../../config/site';
+export function Projects(){return <div className="cards">{projects.map((p,i)=><article className="project" key={p.name} data-reveal><div className="project-image"><Image src={p.image} alt={`Illustrated landscape concept for ${p.name}`} width={800} height={520} sizes="(max-width: 700px) 100vw, 33vw"/><span className="tag">Concept 0{i+1}</span></div><div className="project-body"><span className="eyebrow">{p.type}</span><h3>{p.name}</h3><p>{p.description}</p><Link href="/contact-us">Ask about available land ↗</Link></div></article>)}</div>}
+export function Services(){return <div className="services-grid">{services.map(([n,t,d])=><article data-reveal key={n}><span className="service-number">{n} /</span><h3>{t}</h3><p>{d}</p></article>)}</div>}
+export function CTA(){return <section className="cta"><div className="wrap" data-reveal><span className="eyebrow">Your next chapter</span><h2>Great things begin<br/>with a piece of land.</h2><p>Tell us what you are looking for. Explore the possibilities with us.</p><Link className="button light" href="/contact-us">Let's talk ↗</Link></div></section>}
+export function PageIntro({label,title,description}){return <section className="page-intro"><div className="wrap"><span className="eyebrow">{label}</span><h1>{title}</h1><p>{description}</p></div></section>}
